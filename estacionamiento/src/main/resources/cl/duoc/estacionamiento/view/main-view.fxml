@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.estacionamiento.controller.MainController"
+      spacing="12" prefWidth="900" prefHeight="520">
+  <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+  <Label text="Vehículos del estacionamiento" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+  <TextField fx:id="txtBuscar" promptText="Buscar por código o patente"/>
+  <HBox spacing="16" VBox.vgrow="ALWAYS">
+    <TableView fx:id="tabla" HBox.hgrow="ALWAYS">
+      <columns>
+        <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+        <TableColumn fx:id="colPatente" text="Patente" prefWidth="120"/>
+        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140"/>
+        <TableColumn fx:id="colResultado" text="Resultado" prefWidth="130"/>
+      </columns>
+    </TableView>
+    <VBox spacing="8" minWidth="300">
+      <Label text="Tipo"/>
+      <ComboBox fx:id="cbTipo" maxWidth="Infinity"/>
+      <Label text="Código"/>
+      <TextField fx:id="txtCodigo"/>
+      <Label text="Patente"/>
+      <TextField fx:id="txtPatente"/>
+      <HBox fx:id="boxPuertas" spacing="8"><Label text="Puertas"/><TextField fx:id="txtPuertas"/></HBox>
+      <HBox fx:id="boxCilindrada" spacing="8"><Label text="Cilindrada (cc)"/><TextField fx:id="txtCilindrada"/></HBox>
+      <HBox spacing="8">
+        <Button text="Nuevo" onAction="#limpiar"/>
+        <Button text="Guardar" defaultButton="true" onAction="#onGuardar"/>
+        <Button text="Cancelar" onAction="#limpiar"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
+      </HBox>
+    </VBox>
+  </HBox>
+  <Label fx:id="lblMensaje" wrapText="true" minHeight="34"/>
+</VBox>
